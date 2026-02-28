@@ -1,5 +1,5 @@
 +++
-title = "Navigating Tax Season 2024: A Financial Toolkit"
+title = "Tax Season 2024: A Financial Toolkit"
 slug = "tax-season-2024"
 date = 2024-02-02
 description = "Celebrate Tax Season 2024 with a new financial tool and wealth-building guide designed to empower your financial journey."
