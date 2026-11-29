@@ -10,8 +10,8 @@
     {% block extra_head %}{% endblock extra_head %}
     <meta http-equiv="Permissions-Policy" content="interest-cohort=()"/>
     {%- if config.generate_feeds %}{%- for feed in config.feed_filenames %}
-    {%- if feed is containing('atom') %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />{%- endif %}
-    {%- if feed is containing('rss') %}<link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />{%- endif %}
+    {%- if feed is starting_with(pat='atom') %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />{%- endif %}
+    {%- if feed is starting_with(pat='rss') %}<link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />{%- endif %}
     {%- endfor %}{%- endif %}
     {% block css %}<link rel="stylesheet" href="{{ get_url(path="style.css", trailing_slash=false) | safe }}">{% endblock css %}
 </head>
