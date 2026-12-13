@@ -22,9 +22,9 @@
             Talk with me about distributed systems, cloud computing, networking, and security.
         </p>
         <p>
-            Find me on <a href="https://github.com/stefanovazzocell/" target="_blank">Github</a>,
-            <a rel="me" href="https://mastodon.social/@svazzoler" target="_blank">Mastodon</a>,
-            <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noreferrer">Linkedin</a>
+            Find me on <a href="https://github.com/stefanovazzocell/" target="_blank" rel="noopener noreferrer">Github</a>,
+            <a rel="me noopener noreferrer" href="https://mastodon.social/@svazzoler" target="_blank">Mastodon</a>,
+            <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noopener noreferrer">Linkedin</a>
             <!--sse-->or reach out via email at <b>hi</b> <i>@</i> <b>stefanovazzoler.com</b><!--/sse-->!
         </p>
     </section>
@@ -39,8 +39,8 @@
                 </div>
                 <div>
                     {% if page.summary %}
-                    <p>{{ page.summary | safe }}</p>
-                    {%endif%}
+                    {{ page.summary | safe }}
+                    {% endif %}
                 </div>
                 <div><a href="{{ page.permalink | safe }}" class="btn">Read More</a></div>
             </div>
@@ -53,12 +53,12 @@
             <div>
                 <b class="title">Rocket</b>
                 <div>
-                    <p>Share <a href="https://stefanovazzocell.github.io/R3/docs/encryption" target="_blank">encrypted</a> links, text, and small files with friends and family.</p>
+                    <p>Share <a href="https://stefanovazzocell.github.io/R3/docs/encryption" target="_blank" rel="noopener noreferrer">encrypted</a> links, text, and small files with friends and family.</p>
                     <p>HTML/CSS/JS front-end with no external libraries or dependencies, Go backend using Redis to store data, and a Go cli utility.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/R3" target="_blank">Github</a>
-                    <a class="btn" href="https://rkt.one/" target="_blank">Site</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/R3" target="_blank" rel="noopener noreferrer">Github</a>
+                    <a class="btn" href="https://rkt.one/" target="_blank" rel="noopener noreferrer">Site</a>
                 </div>
             </div>
             <div>
@@ -68,8 +68,8 @@
                     <p>Live in-camera RAW conversion, recipe management, folder culling, and batch export over WebUSB, with offline PWA support.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/R3" target="_blank">Github</a>
-                    <a class="btn" href="https://filmkit.rkt.one/" target="_blank">Site</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/filmkit" target="_blank" rel="noopener noreferrer">Github</a>
+                    <a class="btn" href="https://filmkit.rkt.one/" target="_blank" rel="noopener noreferrer">Site</a>
                 </div>
             </div>
             <div class="wide">
@@ -78,8 +78,8 @@
                     <p>Here's a non-exhaustive list of services I run at home:</p>
                     <ul>
                         <li><b>Docker</b>: run/host my sites and projects.</li>
-                        <li><b><a href="https://github.com/home-assistant/" target="_blank">Home Assistant</a></b>: monitor my home, automate lights, and control speakers.</li>
-                        <li><b><a href="https://github.com/AdguardTeam/AdGuardHome" target="_blank">AdGuard Home</a></b>: DNS server to block malware, tracking, and ads.</li>
+                        <li><b><a href="https://github.com/home-assistant/" target="_blank" rel="noopener noreferrer">Home Assistant</a></b>: monitor my home, automate lights, and control speakers.</li>
+                        <li><b><a href="https://github.com/AdguardTeam/AdGuardHome" target="_blank" rel="noopener noreferrer">AdGuard Home</a></b>: DNS server to block malware, tracking, and ads.</li>
                     </ul>
                     <p>
                         Furthermore I practice a proper 3-2-1 backup strategy with both offline and offsite encrypted backups.<br>
@@ -90,20 +90,20 @@
             <div>
                 <b class="title">Bencode</b>
                 <div>
-                    <p>A fast and secure Go library to encode and parse <a href="https://en.wikipedia.org/wiki/Bencode" target="_blank">bencode</a>.</p>
+                    <p>A fast and secure Go library to encode and parse <a href="https://en.wikipedia.org/wiki/Bencode" target="_blank" rel="noopener noreferrer">bencode</a>.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/bencode" target="_blank">Github</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/bencode" target="_blank" rel="noopener noreferrer">Github</a>
                 </div>
             </div>
             <div>
                 <b class="title">TuringMachine</b>
                 <div>
-                    <p>A Go package and API that implements the <a href="https://www.scorpionmasque.com/en/turingmachine" target="_blank">Turing Machine</a> tabletop game.</p>
+                    <p>A Go package and API that implements the <a href="https://www.scorpionmasque.com/en/turingmachine" target="_blank" rel="noopener noreferrer">Turing Machine</a> tabletop game.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/TuringMachine" target="_blank">Github</a>
-                    <a class="btn" href="/tm-optimizations">Blog Post</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/TuringMachine" target="_blank" rel="noopener noreferrer">Github</a>
+                    <a class="btn" href="{{ get_url(path="@/tm_optimizations.md") | safe }}">Blog Post</a>
                 </div>
             </div>
             <div class="wide">
@@ -112,7 +112,7 @@
                     <p>A Go playground in which I run various performance experiments and more.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/GoDojo" target="_blank">Github</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/GoDojo" target="_blank" rel="noopener noreferrer">Github</a>
                 </div>
             </div>
             <div>
@@ -122,7 +122,7 @@
                     <p>Particularly useful when trying to do calculations involving money.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/GoDecimal" target="_blank">Github</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/GoDecimal" target="_blank" rel="noopener noreferrer">Github</a>
                 </div>
             </div>
             <div>
@@ -132,7 +132,7 @@
                     <p>Expands the base language with TCP networking functionality.</p>
                 </div>
                 <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/ToyLanguage" target="_blank">Github</a>
+                    <a class="btn" href="https://github.com/stefanovazzocell/ToyLanguage" target="_blank" rel="noopener noreferrer">Github</a>
                 </div>
             </div>
         </div>
