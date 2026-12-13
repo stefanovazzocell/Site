@@ -5,7 +5,7 @@ date = 2024-02-02
 description = "Celebrate Tax Season 2024 with a new financial tool and wealth-building guide designed to empower your financial journey."
 +++
 
-To celebrate the 2024 tax season in Canada, I am excited to unveil [Money Genie](https://salary.stefanovazzoler.com/#calculation), a versatile tool for estimating your net pay, alongside a [financial guide](https://github.com/stefanovazzocell/CanadianFinances/blob/main/README.md) to help you build wealth in the Canadian landscape. My aim is to contribute towards making financial knowledge and wealth-building accessible to all.
+To celebrate the 2024 tax season in Canada, I am excited to unveil [Money Genie](https://salary.stefanovazzoler.com/), a versatile tool for estimating your net pay, alongside a [financial guide](https://github.com/stefanovazzocell/CanadianFinances/blob/main/README.md) to help you build wealth in the Canadian landscape. My aim is to contribute towards making financial knowledge and wealth-building accessible to all.
 
 <!-- more -->
 
@@ -15,7 +15,7 @@ Having lived in Canada for several years, I've gathered valuable insights on wea
 
 As we navigate through early 2024, where the cost of living has surged, and not all salaries have kept pace, I believe sharing financial literacy can empower everyone to manage their finances better and boost their savings.
 
-## [Money Genie](https://salary.stefanovazzoler.com/#calculation)
+## [Money Genie](https://salary.stefanovazzoler.com/)
 
 ![a screenshot of the 'Money Genie' tool](/images/money_genie.jpeg)
 
