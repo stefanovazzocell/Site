@@ -57,8 +57,12 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
+	defer gzipReader.Close()
+	// Limit decompressed size to guard against gzip bombs (e.g., 256 MiB)
+	const maxDecompressedBytes = 256 << 20
+	limitedReader := io.LimitReader(gzipReader, maxDecompressedBytes)
 	// CSV Reader
-	csvReader := csv.NewReader(gzipReader)
+	csvReader := csv.NewReader(limitedReader)
 	// Prepare to write response
 	responseBuffer := bytes.Buffer{}
 	gzipWriter, err := gzip.NewWriterLevel(&responseBuffer, gzip.BestCompression)
@@ -74,29 +78,32 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		record, err := csvReader.Read()
 		if err == io.EOF {
 			break
-		} else err != nil {
+		} else if err != nil {
 			log.Print(err)
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
 		// TODO: Process entry, optionally write to csvWriter
+		_ = record
 	}
 	// Close writers and submit response
-	err = gzipReader.Close()
-	if err != nil {
+	if err := gzipReader.Close(); err != nil {
 		log.Printf("error while closing gzipReader: %v", err)
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
 	csvWriter.Flush()
-	err = gzipWriter.Close()
-	if err != nil {
+	if err := csvWriter.Error(); err != nil {
+		log.Printf("error while flushing csvWriter: %v", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	if err := gzipWriter.Close(); err != nil {
 		log.Printf("error while closing gzipWriter: %v", err)
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	_, err = w.Write(responseBuffer.Bytes())
-	if err != nil {
+	if _, err := w.Write(responseBuffer.Bytes()); err != nil {
 		log.Printf("error while writing response: %v", err)
 	}
 }
