@@ -32,4 +32,4 @@ jobs:
         run: zola check
 
       - name: Minify CSS
-        run: npx --yes csso-cli@5.0.5 public/style.css --output public/style.css --source-map public/style.css.map
+        run: npx --yes csso-cli@4.0.2 public/style.css --output public/style.css --source-map public/style.css.map
