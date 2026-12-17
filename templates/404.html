@@ -4,19 +4,55 @@
 <meta http-equiv="Refresh" content="30; url='/'" />
 {% endblock extra_head %}
 {% block content %}
-<div class="navbar">
-    <div>
-        <a href="/" class="brand">Stefano Vazzoler</a>
+<header class="navbar">
+    <div class="navbar-surface">
+        <div class="navbar-inner">
+            <a href="/" class="brand">&larr; Stefano Vazzoler</a>
+            <input type="checkbox" id="theme-toggle" class="sr-only" aria-label="Toggle light/dark theme">
+            <label for="theme-toggle" class="theme-toggle" title="Toggle light/dark theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </label>
+        </div>
     </div>
-</div>
-<header><h1>Page not found</h1></header>
+</header>
+
+<main>
+<header class="article-header">
+    <h1>Page not found</h1>
+</header>
+
 <article>
     <div>
-        <a href="https://xkcd.com/1024" target="_blank" rel="noopener noreferrer">
+        <a
+            href="https://xkcd.com/1024"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
             <p>xkcd #1024</p>
-            <img src="https://imgs.xkcd.com/comics/error_code.png" referrerpolicy="no-referrer" alt="It has a section on motherboard beep codes that lists, for each beep pattern, a song that syncs up well with it.">
+            <img
+                src="https://imgs.xkcd.com/comics/error_code.png"
+                referrerpolicy="no-referrer"
+                alt="It has a section on motherboard beep codes that lists, for each beep pattern, a song that syncs up well with it."
+            />
         </a>
     </div>
-    <p>You'll be redirected to the homepage in 30 seconds...</p>
+    <p>You'll be redirected to the <a href="/">homepage</a> in 30 seconds...</p>
 </article>
+</main>
+
+<footer class="article-footer">
+    <span>&copy; Stefano Vazzoler</span>
+    <span class="social-sep" aria-hidden="true">&middot;</span>
+    <a href="https://github.com/stefanovazzocell/" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <span class="social-sep" aria-hidden="true">&middot;</span>
+    <a href="https://mastodon.social/@svazzoler" target="_blank" rel="me noopener noreferrer">Mastodon</a>
+    <span class="social-sep" aria-hidden="true">&middot;</span>
+    <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</footer>
 {% endblock content %}

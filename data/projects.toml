@@ -1,0 +1,139 @@
+[[projects]]
+title = "Rocket"
+featured = true
+github = "https://github.com/stefanovazzocell/Rocket"
+live = "https://rkt.one/"
+en = '''
+<p>End-to-end encrypted link, text, and file sharing.</p>
+<p>Zero-dependency Go server with disk storage, client-side crypto, a lightweight web UI, and a Go CLI.</p>
+'''
+it = '''
+<p>Condivisione di link, testo e file con cifratura end-to-end.</p>
+<p>Server Go senza dipendenze con archiviazione su disco, cifratura lato client, interfaccia web leggera e CLI in Go.</p>
+'''
+
+[[projects]]
+title = "FilmKit Studio"
+featured = true
+github = "https://github.com/stefanovazzocell/filmkit"
+live = "https://filmkit.rkt.one/"
+en = '''
+<p>Web-based darkroom and preset studio for Fujifilm X-series cameras.</p>
+<p>Live in-camera RAW conversion, recipe management, folder culling, and batch export over WebUSB, with offline PWA support.</p>
+'''
+it = '''
+<p>Camera oscura web e gestione preset per fotocamere Fujifilm serie X.</p>
+<p>Conversione RAW live direttamente in fotocamera, gestione ricette, selezione delle foto per cartella ed esportazione batch via WebUSB, con supporto PWA offline.</p>
+'''
+
+[[projects]]
+title = "HA · asr4all STT"
+github = "https://github.com/stefanovazzocell/ha-asr4all-stt-app"
+ha_add = "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fstefanovazzocell%2Fha-asr4all-stt-app"
+en = '''
+<p>Home Assistant add-on for local, streaming English speech-to-text over Wyoming.</p>
+<p>Runs FUTO's asr4all ONNX models offline without PyTorch.</p>
+'''
+it = '''
+<p>Add-on Home Assistant per il riconoscimento vocale in inglese, locale e in streaming, via Wyoming.</p>
+<p>Esegue offline i modelli ONNX asr4all di FUTO senza PyTorch.</p>
+'''
+
+[[projects]]
+title = "HA · Phonon TTS"
+github = "https://github.com/stefanovazzocell/HA-Phonon-TTS-App"
+ha_add = "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fstefanovazzocell%2FHA-Phonon-TTS-App"
+en = '''
+<p>Home Assistant add-on for local, streaming text-to-speech over Wyoming.</p>
+<p>Runs Gradium's Phonon models offline using a lightweight Rust runtime.</p>
+'''
+it = '''
+<p>Add-on Home Assistant per la sintesi vocale locale in streaming via Wyoming.</p>
+<p>Esegue offline i modelli Phonon di Gradium con un runtime Rust leggero.</p>
+'''
+
+[[projects]]
+title = "HA · Proton Lumo"
+github = "https://github.com/stefanovazzocell/ha-lumo-conversation"
+ha_add = "https://my.home-assistant.io/redirect/marketplace_repository/?owner=stefanovazzocell&repository=ha-lumo-conversation&category=integration"
+en = '''
+<p>Home Assistant integration that adds Proton Lumo as a conversation agent via the official API.</p>
+<p>Supports text and voice Assist pipelines with streaming replies and home-control tool calling.</p>
+'''
+it = '''
+<p>Integrazione per Home Assistant che aggiunge Proton Lumo come assistente conversazionale tramite l'API ufficiale.</p>
+<p>Supporta le pipeline Assist testuali e vocali con risposte in streaming e controllo domotico.</p>
+'''
+
+[[projects]]
+title = "Pocketeer"
+github = "https://github.com/stefanovazzocell/Pocketeer"
+en = '''
+<p>Minimal Android app to control the Sony REON Pocket Pro over Bluetooth.</p>
+<p>Built with Kotlin and Jetpack Compose, with no internet or location permissions and no background services.</p>
+'''
+it = '''
+<p>App Android minimale per controllare il Sony REON Pocket Pro via Bluetooth.</p>
+<p>Sviluppata con Kotlin e Jetpack Compose, senza permessi di rete o posizione e senza servizi in background.</p>
+'''
+
+[[projects]]
+title = "Home Lab"
+wide = true
+en = '''
+<p>A non-exhaustive list of services I run at home:</p>
+<ul>
+    <li><b>Docker</b>: hosts my sites and personal projects.</li>
+    <li><b><a href="https://github.com/home-assistant/" target="_blank" rel="noopener noreferrer">Home Assistant</a></b>: home monitoring, lighting automation, and speaker control.</li>
+    <li><b><a href="https://github.com/AdguardTeam/AdGuardHome" target="_blank" rel="noopener noreferrer">AdGuard Home</a></b>: local DNS server blocking malware, tracking, and ads.</li>
+</ul>
+<p>
+    Backed by a 3-2-1 backup strategy (offline and offsite encrypted backups) and defense-in-depth network security: strict firewall and IPS rules, DNS filtering and monitoring, VLAN isolation, and network canary files and devices.
+</p>
+'''
+it = '''
+<p>Alcuni dei servizi che gestisco a casa:</p>
+<ul>
+    <li><b>Docker</b>: ospita i miei siti e progetti personali.</li>
+    <li><b><a href="https://github.com/home-assistant/" target="_blank" rel="noopener noreferrer">Home Assistant</a></b>: monitoraggio della casa, automazione delle luci e controllo degli speaker.</li>
+    <li><b><a href="https://github.com/AdguardTeam/AdGuardHome" target="_blank" rel="noopener noreferrer">AdGuard Home</a></b>: server DNS locale per bloccare malware, tracker e pubblicità.</li>
+</ul>
+<p>
+    Il tutto è protetto da una strategia di backup 3-2-1 (copie cifrate offline e offsite) e da una sicurezza di rete a più livelli: regole firewall e IPS restrittive, filtraggio e monitoraggio DNS, isolamento tramite VLAN, oltre a file e dispositivi canary in rete.
+</p>
+'''
+
+[[projects]]
+title = "TuringMachine"
+github = "https://github.com/stefanovazzocell/TuringMachine"
+live = "https://tm.stefanovazzoler.com/"
+post_path = "@/tm_optimizations.md"
+en = '''
+<p>Solver, puzzle generator, and companion web app for the <a href="https://www.scorpionmasque.com/en/turingmachine" target="_blank" rel="noopener noreferrer">Turing Machine</a> tabletop game.</p>
+<p>Written in Go, generating and sorting ~20M unique valid puzzles in under 5 seconds.</p>
+'''
+it = '''
+<p>Risolutore, generatore di enigmi e web app di supporto per il gioco da tavolo <a href="https://www.scorpionmasque.com/en/turingmachine" target="_blank" rel="noopener noreferrer">Turing Machine</a>.</p>
+<p>Scritto in Go: genera e ordina circa 20 milioni di enigmi validi e distinti in meno di 5 secondi.</p>
+'''
+
+[[projects]]
+title = "Bencode"
+github = "https://github.com/stefanovazzocell/bencode"
+en = '''
+<p>A fast, secure Go library for encoding and parsing <a href="https://en.wikipedia.org/wiki/Bencode" target="_blank" rel="noopener noreferrer">bencode</a>.</p>
+'''
+it = '''
+<p>Una libreria Go veloce e sicura per codificare e decodificare il formato <a href="https://en.wikipedia.org/wiki/Bencode" target="_blank" rel="noopener noreferrer">bencode</a>.</p>
+'''
+
+[[projects]]
+title = "Go Dojo"
+wide = true
+github = "https://github.com/stefanovazzocell/GoDojo"
+en = '''
+<p>A Go playground where I run performance experiments and more.</p>
+'''
+it = '''
+<p>Un laboratorio in Go dove faccio esperimenti sulle prestazioni e non solo.</p>
+'''

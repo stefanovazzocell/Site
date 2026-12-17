@@ -2,17 +2,88 @@
 {% block extra_head %}
 <title>{{ page.title }} - Stefano Vazzoler</title>
 {% if page.description %}
-<meta name="Description" content="{{ page.description }}">
+<meta name="Description" content="{{ page.description }}" />
 {% endif %}
 {% endblock extra_head %}
+{% block hreflang %}
+{% set_global x_default_url = page.permalink %}
+{% for t in page.translations %}
+<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}" />
+{% if t.lang == "en" %}{% set_global x_default_url = t.permalink %}{% endif %}
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ x_default_url | safe }}" />
+{% endblock hreflang %}
 {% block content %}
-<div class="navbar">
-    <div>
-        <a href="/" class="brand">Stefano Vazzoler</a>
+{% set date_locale = trans(key="date_locale", lang=lang) %}
+<header class="navbar">
+    <div class="navbar-surface">
+        <div class="navbar-inner">
+            <a href="{{ get_url(path="/", lang=lang, trailing_slash=true) | safe }}" class="brand">&larr; Stefano Vazzoler</a>
+            <div class="masthead-actions">
+                {% if page.translations | length > 1 %}
+                    {% for t in page.translations %}
+                        {% if t.lang != lang %}
+                        <a href="{{ t.permalink | safe }}" class="lang-toggle" lang="{{ t.lang }}" hreflang="{{ t.lang }}" title="{{ trans(key="switch_lang_label", lang=lang) }}" aria-label="{{ trans(key="switch_lang_label", lang=lang) }}">
+                            <svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>{{ t.lang | upper }}</span>
+                        </a>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+                <input type="checkbox" id="theme-toggle" class="sr-only" aria-label="{{ trans(key="toggle_theme", lang=lang) }}">
+                <label for="theme-toggle" class="theme-toggle" title="{{ trans(key="toggle_theme", lang=lang) }}">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </label>
+            </div>
+        </div>
+        <span class="read-progress" aria-hidden="true"></span>
     </div>
-</div>
-<header><h1>{{ page.title }}</h1></header>
-<article>
-    {{ page.content | safe }}
-</article>
+</header>
+
+<main>
+<header class="article-header">
+    <hgroup>
+        <h1 style="view-transition-name: article-{{ page.slug }};">{{ page.title }}</h1>
+        <p class="article-meta">
+            {% if page.date %}<time datetime="{{ page.date | date(format="%Y-%m") }}">{{ page.date | date(format="MMMM y", locale=date_locale) }}</time><span aria-hidden="true">&middot;</span>{% endif %}
+            <span>{{ page.reading_time }} {{ trans(key="minute_read", lang=lang) }}</span>
+        </p>
+    </hgroup>
+    {% if page.toc | length > 0 %}
+    <details class="toc-details" open>
+        <summary>{{ trans(key="on_this_page", lang=lang) }}</summary>
+        <nav class="section-jumps" aria-label="{{ trans(key="article_sections", lang=lang) }}">
+            {% for h in page.toc %}
+            <a href="#{{ h.id }}">{{ h.title }}</a>
+            {% if h.children %}{% for sub in h.children %}
+            <a class="toc-sub" href="#{{ sub.id }}">{{ sub.title }}</a>
+            {% endfor %}{% endif %}
+            {% endfor %}
+        </nav>
+    </details>
+    {% endif %}
+</header>
+
+<article>{{ page.content | safe }}</article>
+</main>
+
+<footer class="article-footer">
+    <span>&copy; Stefano Vazzoler</span>
+    <span class="social-sep" aria-hidden="true">&middot;</span>
+    <a href="https://github.com/stefanovazzocell/" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <span class="social-sep" aria-hidden="true">&middot;</span>
+    <a href="https://mastodon.social/@svazzoler" target="_blank" rel="me noopener noreferrer">Mastodon</a>
+    <span class="social-sep" aria-hidden="true">&middot;</span>
+    <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</footer>
 {% endblock content %}

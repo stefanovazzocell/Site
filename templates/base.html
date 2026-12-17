@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang | default(value=config.default_language) }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f77">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#1a1b1e">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" sizes="180x180" href="/ico/180.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/ico/32.png">
     {% block extra_head %}{% endblock extra_head %}
-    {%- if config.generate_feeds %}{%- for feed in config.feed_filenames %}
-    {%- if feed is starting_with(pat='atom') %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />{%- endif %}
-    {%- if feed is starting_with(pat='rss') %}<link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />{%- endif %}
-    {%- endfor %}{%- endif %}
+    {% block hreflang %}{% endblock hreflang %}
+    <link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom Feed" href="{{ get_url(path="atom.xml", trailing_slash=false, lang=config.default_language) | safe }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS Feed" href="{{ get_url(path="rss.xml", trailing_slash=false, lang=config.default_language) | safe }}" />
     {% block css %}<link rel="stylesheet" href="{{ get_url(path="style.css", trailing_slash=false, cachebust=true) | safe }}">{% endblock css %}
 </head>
 <body>

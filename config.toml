@@ -3,6 +3,7 @@ base_url = "https://stefanovazzoler.com"
 
 # The site title and description; used in feeds by default.
 title = "Stefano Vazzoler"
+author = "Stefano Vazzoler"
 description = "My personal website"
 
 # The default language; used in feeds.
@@ -118,5 +119,51 @@ include_content = true
 #     title = "Un titre"
 #
 [translations]
+meta_description = "Stefano Vazzoler's Personal Website."
+bio_line1 = "Italo-Canadian software engineer at <strong>Google</strong> working on RDMA networking. Outside of work, I spend my time skiing, hiking, traveling, and tinkering with open-source projects."
+bio_line2 = "Always happy to talk about distributed systems, cloud computing, networking, and security."
+toggle_theme = "Toggle light/dark theme"
+social_links = "Social links"
+articles_and_projects = "Articles and Projects"
+articles = "Articles"
+projects = "Projects"
+min_read = "min read"
+minute_read = "minute read"
+on_this_page = "On this page"
+article_sections = "Article sections"
+date_locale = "en_US"
+rss_feed = "RSS Feed"
+lang_badge_title = "Article in English"
+switch_lang_label = "Passa alla versione in italiano"
+link_github = "GitHub"
+link_live = "Live"
+link_add_to_ha = "Add to HA"
+link_post = "Post"
+
+[languages.it]
+title = "Stefano Vazzoler"
+description = "Il sito personale di Stefano Vazzoler."
+
+[languages.it.translations]
+meta_description = "Il sito personale di Stefano Vazzoler."
+bio_line1 = "Ingegnere software italo-canadese in <strong>Google</strong>, dove mi occupo di networking RDMA. Nel tempo libero scio, faccio escursioni, viaggio e sperimento con progetti open source."
+bio_line2 = "Parlo sempre volentieri di sistemi distribuiti, cloud computing, networking e sicurezza."
+toggle_theme = "Cambia tema chiaro/scuro"
+social_links = "Link social"
+articles_and_projects = "Articoli e progetti"
+articles = "Articoli"
+projects = "Progetti"
+min_read = "min di lettura"
+minute_read = "min di lettura"
+on_this_page = "In questa pagina"
+article_sections = "Sezioni dell'articolo"
+date_locale = "it_IT"
+rss_feed = "Feed RSS"
+lang_badge_title = "Articolo in inglese"
+switch_lang_label = "Switch to English version"
+link_github = "GitHub"
+link_live = "Live"
+link_add_to_ha = "Aggiungi a HA"
+link_post = "Articolo"
 
 [extra]

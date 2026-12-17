@@ -1,144 +1,149 @@
 {% extends "base.html" %}
 {% block extra_head %}
 <title>Stefano Vazzoler</title>
-<meta name="Description" content="Stefano Vazzoler's Personal Website.">
+<meta name="Description" content="{{ trans(key="meta_description", lang=lang) }}">
 {% endblock extra_head %}
+{% block hreflang %}
+<link rel="alternate" hreflang="en" href="{{ get_url(path="/", lang="en", trailing_slash=true) | safe }}" />
+<link rel="alternate" hreflang="it" href="{{ get_url(path="/", lang="it", trailing_slash=true) | safe }}" />
+<link rel="alternate" hreflang="x-default" href="{{ get_url(path="/", lang="en", trailing_slash=true) | safe }}" />
+{% endblock hreflang %}
 {% block content %}
-<div class="navbar">
-    <div>
-        <span class="brand fls">Stefano Vazzoler</span>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#blog">Blog Posts</a>
-            <a href="#projects">Projects</a>
-        </nav>
-    </div>
-</div>
+{% set projects_data = load_data(path="data/projects.toml") %}
+{% set en_section = get_section(path="_index.md", lang="en") %}
+{% set date_locale = trans(key="date_locale", lang=lang) %}
 <main>
-    <section id="about">
+    <section id="about" aria-labelledby="site-heading">
+        <div class="masthead-row">
+            <h1 id="site-heading">Stefano Vazzoler</h1>
+            <div class="masthead-actions">
+                {% if lang == "en" %}
+                <a href="{{ get_url(path="/", lang="it", trailing_slash=true) | safe }}" class="lang-toggle" lang="it" hreflang="it" title="{{ trans(key="switch_lang_label", lang=lang) }}" aria-label="{{ trans(key="switch_lang_label", lang=lang) }}">
+                    <svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>IT</span>
+                </a>
+                {% else %}
+                <a href="{{ get_url(path="/", lang="en", trailing_slash=true) | safe }}" class="lang-toggle" lang="en" hreflang="en" title="{{ trans(key="switch_lang_label", lang=lang) }}" aria-label="{{ trans(key="switch_lang_label", lang=lang) }}">
+                    <svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>EN</span>
+                </a>
+                {% endif %}
+                <input type="checkbox" id="theme-toggle" class="sr-only" aria-label="{{ trans(key="toggle_theme", lang=lang) }}">
+                <label for="theme-toggle" class="theme-toggle" title="{{ trans(key="toggle_theme", lang=lang) }}">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </label>
+            </div>
+        </div>
         <p>
-            Hi, I'm Stefano - a <b>Software Engineer</b> currently working at <b>Google</b> on CloudRDMA networking.<br>
-            On my free time I like ⛷️ skiing, 🥾 hiking, 🧳 traveling, and 👨‍💻 working on open source personal projects.<br>
-            Talk with me about distributed systems, cloud computing, networking, and security.
+            {{ trans(key="bio_line1", lang=lang) | safe }}<br>
+            {{ trans(key="bio_line2", lang=lang) | safe }}
         </p>
-        <p>
-            Find me on <a href="https://github.com/stefanovazzocell/" target="_blank" rel="noopener noreferrer">Github</a>,
-            <a rel="me noopener noreferrer" href="https://mastodon.social/@svazzoler" target="_blank">Mastodon</a>,
-            <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noopener noreferrer">Linkedin</a>
-            <!--sse-->or reach out via email at <b>hi</b> <i>@</i> <b>stefanovazzoler.com</b><!--/sse-->!
-        </p>
+        <nav class="about-socials" aria-label="{{ trans(key="social_links", lang=lang) }}">
+            <a href="https://github.com/stefanovazzocell/" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span class="social-sep" aria-hidden="true">&middot;</span>
+            <a href="https://mastodon.social/@svazzoler" target="_blank" rel="me noopener noreferrer">Mastodon</a>
+            <span class="social-sep" aria-hidden="true">&middot;</span>
+            <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
     </section>
-    <section id="blog">
-        <h1>Blog Posts</h1>
-        <div class="cards">
-            {% for page in section.pages %}
-            <div>
-                <div>
-                    <b class="title">{{ page.title }}</b><br>
-                    <small>{{ page.reading_time }} minute read</small>
-                </div>
-                <div>
-                    {% if page.summary %}
-                    {{ page.summary | safe }}
+
+    <section class="tabbed-views" aria-label="{{ trans(key="articles_and_projects", lang=lang) }}">
+        <input type="radio" name="view" id="view-articles" class="sr-only" checked>
+        <input type="radio" name="view" id="view-projects" class="sr-only">
+
+        <div class="view-tabs-sticky">
+            <div class="view-tabs">
+                <label for="view-articles" class="view-tab">
+                    {{ trans(key="articles", lang=lang) }} <span class="tab-count">{{ en_section.pages | length }}</span>
+                </label>
+                <label for="view-projects" class="view-tab">
+                    {{ trans(key="projects", lang=lang) }} <span class="tab-count">{{ projects_data.projects | length }}</span>
+                </label>
+                <nav class="tab-socials" aria-label="{{ trans(key="social_links", lang=lang) }}">
+                    <a href="https://github.com/stefanovazzocell/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <span class="social-sep" aria-hidden="true">&middot;</span>
+                    <a href="https://mastodon.social/@svazzoler" target="_blank" rel="me noopener noreferrer">Mastodon</a>
+                    <span class="social-sep" aria-hidden="true">&middot;</span>
+                    <a href="https://www.linkedin.com/in/stefanovazzoler/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="panel-articles">
+            <ul class="post-list">
+                {% for en_page in en_section.pages %}
+                {% set_global matched_path = "" %}
+                {% if lang != "en" %}
+                    {% for t in en_page.translations %}
+                        {% if t.lang == lang %}
+                            {% set_global matched_path = t.path %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+                {% if matched_path != "" %}
+                    {% set display_page = get_page(path=matched_path) %}
+                    {% set is_fallback = false %}
+                {% else %}
+                    {% set display_page = en_page %}
+                    {% set is_fallback = (lang != "en") %}
+                {% endif %}
+                <li class="post-item">
+                    <div class="post-head">
+                        <a class="post-title" style="view-transition-name: article-{{ display_page.slug }};" href="{{ display_page.permalink | safe }}"{% if is_fallback %} lang="en" hreflang="en"{% endif %}>{{ display_page.title }}{% if is_fallback %}<span class="lang-badge" title="{{ trans(key="lang_badge_title", lang=lang) }}">EN</span>{% endif %}</a>
+                        <div class="post-meta">
+                            {% if display_page.date %}<time datetime="{{ display_page.date | date(format="%Y-%m") }}">{{ display_page.date | date(format="MMMM y", locale=date_locale) }}</time>{% endif %}
+                            <div class="post-read-time">{{ display_page.reading_time }} {{ trans(key="min_read", lang=lang) }}</div>
+                        </div>
+                    </div>
+                    {% if display_page.summary %}
+                    <div class="post-summary"{% if is_fallback %} lang="en"{% endif %}>{{ display_page.summary | safe }}</div>
                     {% endif %}
-                </div>
-                <div><a href="{{ page.permalink | safe }}" class="btn">Read More</a></div>
-            </div>
-            {% endfor %}
+                </li>
+                {% endfor %}
+            </ul>
         </div>
-    </section>
-    <section id="projects">
-        <h1>Projects</h1>
-        <div class="cards">
-            <div>
-                <b class="title">Rocket</b>
-                <div>
-                    <p>Share <a href="https://stefanovazzocell.github.io/R3/docs/encryption" target="_blank" rel="noopener noreferrer">encrypted</a> links, text, and small files with friends and family.</p>
-                    <p>HTML/CSS/JS front-end with no external libraries or dependencies, Go backend using Redis to store data, and a Go cli utility.</p>
+
+        <div class="tab-panel" id="panel-projects">
+            <div class="project-grid">
+                {% for project in projects_data.projects %}
+                <div class="project-card{% if project.featured %} featured{% endif %}{% if project.wide %} wide{% endif %}">
+                    <div class="card-head">
+                        <b class="title">{{ project.title }}</b>
+                        {% if project.github or project.live or project.ha_add or project.post_path %}
+                        <div class="card-links">
+                            {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">{{ trans(key="link_github", lang=lang) }} &#8599;</a>{% endif %}
+                            {% if project.live %}<a href="{{ project.live }}" target="_blank" rel="noopener noreferrer">{{ trans(key="link_live", lang=lang) }} &#8599;</a>{% endif %}
+                            {% if project.ha_add %}<a href="{{ project.ha_add }}" target="_blank" rel="noopener noreferrer">{{ trans(key="link_add_to_ha", lang=lang) }} &#8599;</a>{% endif %}
+                            {% if project.post_path %}<a href="{{ get_url(path=project.post_path, lang=lang) | safe }}">{{ trans(key="link_post", lang=lang) }} &rarr;</a>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        {{ project[lang] | safe }}
+                    </div>
                 </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/R3" target="_blank" rel="noopener noreferrer">Github</a>
-                    <a class="btn" href="https://rkt.one/" target="_blank" rel="noopener noreferrer">Site</a>
-                </div>
-            </div>
-            <div>
-                <b class="title">FilmKit Studio</b>
-                <div>
-                    <p>Web-based darkroom and preset studio for Fujifilm X-series cameras.</p>
-                    <p>Live in-camera RAW conversion, recipe management, folder culling, and batch export over WebUSB, with offline PWA support.</p>
-                </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/filmkit" target="_blank" rel="noopener noreferrer">Github</a>
-                    <a class="btn" href="https://filmkit.rkt.one/" target="_blank" rel="noopener noreferrer">Site</a>
-                </div>
-            </div>
-            <div class="wide">
-                <b class="title">Home Lab</b>
-                <div>
-                    <p>Here's a non-exhaustive list of services I run at home:</p>
-                    <ul>
-                        <li><b>Docker</b>: run/host my sites and projects.</li>
-                        <li><b><a href="https://github.com/home-assistant/" target="_blank" rel="noopener noreferrer">Home Assistant</a></b>: monitor my home, automate lights, and control speakers.</li>
-                        <li><b><a href="https://github.com/AdguardTeam/AdGuardHome" target="_blank" rel="noopener noreferrer">AdGuard Home</a></b>: DNS server to block malware, tracking, and ads.</li>
-                    </ul>
-                    <p>
-                        Furthermore I practice a proper 3-2-1 backup strategy with both offline and offsite encrypted backups.<br>
-                        I also try to implement proper network security with a strict firewall policy, DNS request filtering/monitoring, strict IPS policy, canary files/devices across my network, VLAN isolation, and more.
-                    </p>
-                </div>
-            </div>
-            <div>
-                <b class="title">Bencode</b>
-                <div>
-                    <p>A fast and secure Go library to encode and parse <a href="https://en.wikipedia.org/wiki/Bencode" target="_blank" rel="noopener noreferrer">bencode</a>.</p>
-                </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/bencode" target="_blank" rel="noopener noreferrer">Github</a>
-                </div>
-            </div>
-            <div>
-                <b class="title">TuringMachine</b>
-                <div>
-                    <p>A Go package and API that implements the <a href="https://www.scorpionmasque.com/en/turingmachine" target="_blank" rel="noopener noreferrer">Turing Machine</a> tabletop game.</p>
-                </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/TuringMachine" target="_blank" rel="noopener noreferrer">Github</a>
-                    <a class="btn" href="{{ get_url(path="@/tm_optimizations.md") | safe }}">Blog Post</a>
-                </div>
-            </div>
-            <div class="wide">
-                <b class="title">Go Dojo</b>
-                <div>
-                    <p>A Go playground in which I run various performance experiments and more.</p>
-                </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/GoDojo" target="_blank" rel="noopener noreferrer">Github</a>
-                </div>
-            </div>
-            <div>
-                <b class="title">GoDecimal</b>
-                <div>
-                    <p>A Go library to parse and perform basic arithmetic operation while working with decimal numbers.</p>
-                    <p>Particularly useful when trying to do calculations involving money.</p>
-                </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/GoDecimal" target="_blank" rel="noopener noreferrer">Github</a>
-                </div>
-            </div>
-            <div>
-                <b class="title">Toy Language</b>
-                <div>
-                    <p>A simple toy language interpreter written in Go.</p>
-                    <p>Expands the base language with TCP networking functionality.</p>
-                </div>
-                <div>
-                    <a class="btn" href="https://github.com/stefanovazzocell/ToyLanguage" target="_blank" rel="noopener noreferrer">Github</a>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
-    <footer>
-        <a href="/rss.xml">RSS Feed</a> <a href="https://github.com/stefanovazzocell/site">GitHub</a>
-    </footer>
 </main>
+
+<footer>
+    <a href="{{ get_url(path="rss.xml", trailing_slash=false, lang=config.default_language) | safe }}">{{ trans(key="rss_feed", lang=lang) }}</a>
+    <a href="https://github.com/stefanovazzocell/site" target="_blank" rel="noopener noreferrer">GitHub</a>
+</footer>
 {% endblock content %}
