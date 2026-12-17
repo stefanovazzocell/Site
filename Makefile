@@ -23,7 +23,7 @@ build_dev:
 .PHONY: dev
 dev:
 	@echo "Starting dev server..."
-	flatpak run org.getzola.zola serve
+	@sh -c 'trap "flatpak kill org.getzola.zola 2>/dev/null || true" INT TERM EXIT; flatpak run org.getzola.zola serve & pid=$$!; wait $$pid'
 
 .PHONY: clean
 clean:
