@@ -5,7 +5,7 @@ date = 2022-08-30
 description = "A blog post about how I redesigned my site"
 +++
 
-I've redesigned my personal site to look better, have even fast loading times,
+I've redesigned my personal site to look better, have even faster loading times,
 and thanks to [Zola](https://www.getzola.org/) - a static site engine - easier to edit.
 
 <!-- more -->

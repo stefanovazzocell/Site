@@ -54,11 +54,11 @@ perform `and` ops, check if the set is empty or the number of entries, and more.
 The idea behind the mask is that we have 3 digits each with 5 possible numbers
 which gives us a total of 125 codes; if we assign each code an index from `0`
 (for the code `111`) to `124` (for the code `555`) we can get or set the bit at
-that index in our `CodeMask` (which again, you could think as a `uint128`)
+that index in our `CodeMask` (which again, you could think of as a `uint128`)
 effectively creating an efficient set representation for codes.
 ```go
 // A code represents a 3-digit number where each digit is in the range [1,5].
-// It's represented as a 3 pairs of 3-bits (i.e. 9 bits) each representing one
+// It's represented as 3 groups of 3 bits (i.e. 9 bits) each representing one
 // of the numbers.
 type Code uint16
 
@@ -137,7 +137,7 @@ I quickly put together some logic to generate all solutions to the game, sort
 them, and save them to disk.
 I've tried to start from a good position by:
 - Made sure to use Go's coroutines during generation
-- Avoid generating every possible combination of Choices for a game[*](#footnotes) (6^179) and
+- Avoid generating every possible combination of Choices for a game[*](#footnotes) (179^6) and
 instead generating the "next valid[**](#footnotes) solution" which allows us to skip over a lot
 of the solution space.
 
@@ -187,7 +187,7 @@ game has a redundant card (and therefore should be skipped). The function used t
 have a loop in which each choice in a game would be zeroed (i.e.: removed) and the
 resulting mask would be compared to the original game mask.
 `HasRedundant()` was changed by unrolling the loop, then rewriting it in such a way
-where the individual cards masks were all loaded in local variables so that the
+where the individual card masks were all loaded in local variables so that the
 various AND operations could be performed in quick succession and without constant
 (array) lookups.
 With this last change we're down to **~2.9 seconds** to generate ~20M unique
@@ -217,9 +217,9 @@ Saving performance is going to be inevitably linked to the speed of the drive
 used but that doesn't mean that we cannot achieve significant gains!
 With generation and sorting taking less than 10 seconds we cannot have the save
 process take more than a minute on an SSD drive!
-Looking at the code it was clear what needed to change: a single game (6 byte)
+Looking at the code it was clear what needed to change: a single game (6 bytes)
 was being written to disk at once; what we really need is a buffer that is a few
-thousands of bytes that we can then push to disk all at once.
+thousand bytes that we can then push to disk all at once.
 Writing games to a buffer first led to a significant improvement in save
 performance, bringing the time (including write, flush, and file close) down to
 **~200 ms**.

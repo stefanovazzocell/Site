@@ -113,6 +113,6 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
 This approach can be beneficial for enabling users to upload potentially large files from a website, especially when bandwidth or upload size are of concern.
 
-I'm hoping that support for [ReadableStream in fetch requests body](https://caniuse.com/mdn-api_request_request_request_body_readablestream) improves soon, especially with Safari and Firefox.
+I'm hoping that support for [ReadableStream in fetch request bodies](https://caniuse.com/mdn-api_request_request_request_body_readablestream) improves soon, especially with Safari and Firefox.
 
 Perhaps it's time for me to revisit my [Rocket](https://rkt.one/) personal project, but that's for another blog post.

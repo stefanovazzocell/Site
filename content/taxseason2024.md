@@ -19,11 +19,11 @@ As we navigate through early 2024, where the cost of living has surged, and not 
 
 ![a screenshot of the 'Money Genie' tool](/images/money_genie.jpeg)
 
-Money Genie is a powerful tool that calculates net pay after taxes and simulate the impact of various financial decisions on your savings and take-home pay.
+Money Genie is a powerful tool that calculates net pay after taxes and simulates the impact of various financial decisions on your savings and take-home pay.
 
 This [open-source](https://github.com/stefanovazzocell/MoneyGenie) tool is freely available for use, prioritizing your privacy by performing all calculations directly on your browser without collecting any personal data.
 
-The process involves estimating your gross salary, factoring in elements like base pay, bonuses, stock grants, RRSP matching, and EESP programs. It then applies relevant taxes and deductions (federal/provincial taxes and CPP/EI contributions) while considering tax credits (federal/provincial basic personal amount and the federal spousal/partner amount). This allows you to obtain a comprehensive net income estimate for the year, applicable across 12 provinces and for 2023 and 2024.
+The process involves estimating your gross salary, factoring in elements like base pay, bonuses, stock grants, RRSP matching, and ESPP programs. It then applies relevant taxes and deductions (federal/provincial taxes and CPP/EI contributions) while considering tax credits (federal/provincial basic personal amount and the federal spousal/partner amount). This allows you to obtain a comprehensive net income estimate for the year, applicable across 12 provinces and for 2023 and 2024.
 
 Money Genie goes beyond mere calculations, occasionally offering insightful tips on optimizing your tax bill and discovering potential savings.
 
